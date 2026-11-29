@@ -225,6 +225,14 @@ def fingerprint(st, canary=None):
     return sha(json.dumps(core, ensure_ascii=False))[:16]
 
 
+def credential():
+    """What the CLI authenticates with: a Master API key (also host-scoped, for self-hosted) or a personal login."""
+    if any(k == "FLAGSMITH_API_KEY" or k.startswith("FLAGSMITH_API_KEY_") for k in os.environ):
+        return "Master API key"
+    p = cli(["auth", "status"])
+    return "Master API key" if "master api key" in (p.stdout or "").lower() else "CLI login"
+
+
 def resolve_ctx(args):
     cfg, _ = cli_json(["config"])
     project = args.project or cfg_value(cfg or {}, "project")
@@ -245,7 +253,7 @@ def resolve_ctx(args):
         "cr_approvals": e.get("minimum_change_request_approvals") or 0,
         "v2_versioning": bool(e.get("use_v2_feature_versioning")),
         "api_url": cfg_value(cfg or {}, "apiUrl") or cfg_value(cfg or {}, "api") or "default",
-        "credential": "Master API key" if os.environ.get("FLAGSMITH_API_KEY") else "CLI login",
+        "credential": credential(),
     }
 
 
@@ -253,7 +261,7 @@ def resolve_ctx(args):
 def cmd_preflight(args):
     d = fdir(args.flag)
     p = cli(["auth", "status"])
-    if p.returncode != 0 and not os.environ.get("FLAGSMITH_API_KEY"):
+    if p.returncode != 0 and not any(k.startswith("FLAGSMITH_API_KEY") for k in os.environ):
         stop("BLOCKED", "not logged in. Ask the user to run `flagsmith login`.")
     ctx = resolve_ctx(args)
     st, p = read_flag(args.flag, ctx)
@@ -914,7 +922,7 @@ def record(plan, status, lines):
 
 
 def audit_lines(ctx):
-    p = cli(["api", f"api/v1/audit/?project={ctx['project_id']}&page_size=5", "--json"])
+    p = cli(["api", f"api/v1/projects/{ctx['project_id']}/audit/?page_size=5", "--json"])  # works on Cloud and self-hosted
     if p.returncode != 0:
         return [f"Flagsmith audit log: not readable here ({err(p)[:70]})"]
     try:

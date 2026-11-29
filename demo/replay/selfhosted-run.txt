@@ -1,0 +1,57 @@
+# Self-hosted open-source Flagsmith 2.295.2 (docker compose, localhost:8000); CLI auth: Master API key "agent-config-change"
+
+$ fcc preflight support_bot_config
+OK support_bot_config in Production (production-like; project skill-sandbox)
+  value    {"model":"claude-haiku-5-5","temperature":0.3,"system_pro...  [string/JSON, enabled]
+  overrides  segments: enterprise; identities: 0
+SCAN support_bot_config: 1 read site(s) in 7 code files
+  src/bot.js:10  JSON.parse  reads model, system_prompt, temperature
+  allow-list  model must be one of src/models.js:2 ALLOWED_MODELS: claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5
+  keeps       system_prompt placeholders {context}
+  contract -> .flagsmith-change/support_bot_config/contract.json
+
+$ fcc plan support_bot_config --canary identity:qa-lead
+FAIL support_bot_config: 2 problem(s); nothing was written to Flagsmith
+  - model claude-sonnet-5.5 is not in src/models.js:2 ALLOWED_MODELS; closest: claude-sonnet-5-5
+  - system_prompt drops {context}, which the code fills in
+  fix: .flagsmith-change/support_bot_config/proposed.fixed.txt  ({"model":"claude-sonnet-5-5","temperature":0.3,"system_prompt":"You...)
+
+$ fcc plan support_bot_config --canary identity:qa-lead --smoke node src/smoke.js {identity}
+PLAN ac6cb4  support_bot_config in Production (PRODUCTION-LIKE)  project skill-sandbox
+  before   {"model":"claude-haiku-5-5","temperature":0.3,"system_prompt":"You ...  [string/JSON]
+  change   ~ model: claude-haiku-5-5 -> claude-sonnet-5-5
+  change   ~ system_prompt: You are Acme's support assi... -> You are Acme's support bot....
+  code     checked against src/bot.js
+  masked   segment "enterprise": keep their own value, not changed
+  phase 1  canary identity:qa-lead only; verify Admin read-back + eval for that identity
+  smoke    node src/smoke.js {identity}  (run as the canary; a failure removes the canary)
+  phase 2  whole Production environment, then remove the canary (needs a second approval)
+  undo 1   flagsmith flag delete support_bot_config --identifier qa-lead -p 1 -e <env-key> --yes
+  undo 2   fcc rollback support_bot_config   (restores {"model":"claude-haiku-5-5","temperat...)
+  auto     if read-back verification fails, fcc restores the before value itself
+Reply APPROVE 414f23 to run phase 1 exactly as planned (expires 17:37).
+
+> APPROVE 414f23
+
+$ fcc apply support_bot_config --phase canary --code 414f23
+CANARY OK  support_bot_config = {"model":"claude-sonnet-5-5","temperature":0.3,"system_pr... for identity:qa-lead only
+  ran: flagsmith flag update support_bot_config --value=<proposed.txt> --type string --identifier qa-lead --yes
+  Admin read-back for qa-lead: matches
+  eval --identity qa-lead: new value after 0s
+  eval without identity: still the old value
+  smoke `node src/smoke.js {identity}`: passed smoke ok for qa-lead: model claude-sonnet-5-5
+  record   config-changes/2026-11-29-support_bot_config-ac6cb4.md
+Reply APPROVE 194fb2 to roll out to the whole Production environment (expires 17:37).
+
+> APPROVE 194fb2
+
+$ fcc apply support_bot_config --phase rollout --code 194fb2
+APPLIED  support_bot_config in Production: ~ model: claude-haiku-5-5 -> claude-sonnet-5-5; ~ system_prompt: You are Acme's support assi... -> You are Acme's support bot....
+  ran: flagsmith flag update support_bot_config --value=<proposed.txt> --type string --yes
+  Admin read-back: environment value matches (type checked)
+  eval (no identity): new value after 0s
+  canary override for qa-lead: removed
+  still masked by segment override(s): enterprise
+  Flagsmith audit log: not readable here (<!doctype html>)
+  record   config-changes/2026-11-29-support_bot_config-ac6cb4.md
+  undo     fcc rollback support_bot_config

@@ -10,7 +10,7 @@
 - [ ] On a second machine or a fresh clone, follow "Try it yourself" in the README once (or at least `python3 -m unittest discover -s tests` and `sh demo/replay.sh 0`).
 
 ## Video
-- [ ] The finished video is `submission/video/demo-voice.mp4` (2:16, your voiceover). Upload that one.
+- [ ] The finished video is `submission/video/demo-final.mp4` (2:16, your voiceover, subtitles burned in). Upload that one. Subtitles are already in the picture, so don't add YouTube captions (`subtitles.srt` is there only if you want searchable captions).
 - [ ] Record from `submission/video-script.md` + `submission/demo-runbook.md`, before 6 PM (the rules say don't record in the final hour).
 - [ ] Upload to YouTube as Unlisted; open the link in a private window to check it plays logged out.
 - [ ] Put the link in `README.md` (top) and `submission/form.md`.

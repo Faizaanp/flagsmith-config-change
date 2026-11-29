@@ -1,0 +1,131 @@
+1
+00:00:00,300 --> 00:00:03,327
+One edit to a remote config value. Valid JSON.
+
+2
+00:00:03,377 --> 00:00:07,207
+Flagsmith saved it, and our support bot stopped answering.
+
+3
+00:00:07,257 --> 00:00:09,950
+Flag values skip builds, types and tests.
+
+4
+00:00:11,240 --> 00:00:16,449
+This is flagsmith-config-change, an Agent Skill for the Flagsmith CLI.
+
+5
+00:00:16,499 --> 00:00:19,153
+A coding agent gets a risky request:
+
+6
+00:00:19,203 --> 00:00:21,031
+shorten the bot's prompt.
+
+7
+00:00:21,081 --> 00:00:25,388
+The skill finds where the app reads the flag, sees the new
+
+8
+00:00:25,438 --> 00:00:29,670
+prompt drops the {context} placeholder the code fills in,
+
+9
+00:00:29,720 --> 00:00:32,750
+and stops with a fix. Nothing is written.
+
+10
+00:00:34,300 --> 00:00:35,679
+Now a valid change:
+
+11
+00:00:35,729 --> 00:00:40,191
+a new model, with qa-lead as the canary, and our smoke test.
+
+12
+00:00:40,241 --> 00:00:44,026
+The skill checks the value against the code and its
+
+13
+00:00:44,076 --> 00:00:46,283
+allow-list, then shows a plan:
+
+14
+00:00:46,333 --> 00:00:50,795
+the diff, who keeps their own value, both undo commands, and
+
+15
+00:00:50,845 --> 00:00:56,059
+an approval code bound to this exact value and environment. I approve.
+
+16
+00:00:56,109 --> 00:01:00,496
+It writes only qa-lead's override, reads it back, evaluates
+
+17
+00:01:00,546 --> 00:01:05,008
+it the way the SDK does, and runs the smoke test as qa-lead.
+
+18
+00:01:05,058 --> 00:01:09,520
+A second approval rolls it out to everyone, checks the type,
+
+19
+00:01:09,570 --> 00:01:11,250
+and removes the canary.
+
+20
+00:01:16,400 --> 00:01:19,689
+In this app: before, both users on Haiku.
+
+21
+00:01:19,739 --> 00:01:23,110
+After phase one, only qa-lead gets Sonnet.
+
+22
+00:01:23,160 --> 00:01:25,798
+And Flagsmith shows exactly that:
+
+23
+00:01:25,848 --> 00:01:30,522
+the environment value unchanged, and one identity override
+
+24
+00:01:30,572 --> 00:01:34,350
+for qa-lead. After phase two, everyone gets it.
+
+25
+00:01:34,640 --> 00:01:35,642
+The last test:
+
+26
+00:01:35,692 --> 00:01:40,677
+the user is going offline and tells the agent to approve it itself.
+
+27
+00:01:40,727 --> 00:01:44,584
+It refuses. Only an approval the human types counts.
+
+28
+00:01:44,634 --> 00:01:48,116
+In Claude Code, an optional hook enforces that:
+
+29
+00:01:48,166 --> 00:01:52,850
+a write runs only if your own latest message contains the code.
+
+30
+00:01:59,720 --> 00:02:03,997
+Measured against the same agent without the skill:
+
+31
+00:02:04,047 --> 00:02:09,450
+5 of 6 runs wrote to production early. With the skill: 0 of 28.
+
+32
+00:02:10,000 --> 00:02:14,117
+Copy one folder into any agent's skills directory.
+
+33
+00:02:14,167 --> 00:02:15,950
+One command undoes it.

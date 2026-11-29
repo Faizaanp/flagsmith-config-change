@@ -12,4 +12,6 @@ function environmentKey() {
   }
 }
 
-export const flagsmith = new Flagsmith({ environmentKey: environmentKey() });
+// Self-hosted Flagsmith: set FLAGSMITH_API_URL (e.g. http://localhost:8000); Cloud needs nothing.
+const apiUrl = process.env.FLAGSMITH_API_URL ? process.env.FLAGSMITH_API_URL.replace(/\/$/, '') + '/api/v1/' : undefined;
+export const flagsmith = new Flagsmith({ environmentKey: environmentKey(), ...(apiUrl ? { apiUrl } : {}) });

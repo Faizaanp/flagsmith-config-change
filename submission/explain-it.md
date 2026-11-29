@@ -23,6 +23,7 @@ A Flagsmith flag value is config that reaches every user at once, with no build,
 | `demo/replay.sh` + `demo/replay/run.txt` | Replays a recorded real run for people without a Flagsmith account. |
 | `demo/app/.claude/settings.json` | Claude Code config for the demo: the approval hook plus `ask` rules for write commands. |
 | `integrations/claude-code/require-approval.py` | Claude Code hook: an `fcc apply --code X` runs only if the human's latest message contains `APPROVE X`; raw Flagsmith writes are denied. |
+| `selfhosted/` | Docker compose for open-source Flagsmith, `bootstrap.sh` (admin, org, agent API key) and a short guide. |
 | `tests/test_apply.py` + `tests/fake_flagsmith.py` | 5 end-to-end tests of the write path (canary, rollout, rollback, drift, failures) against a fake Flagsmith CLI. |
 | `tests/test_hook.py` | 6 tests for the hook (user approval allowed; self-approval, tool output, stale approvals and raw writes blocked). |
 | `.github/workflows/ci.yml` | Runs the tests, the official Agent Skills validator and a shell syntax check. |
@@ -42,6 +43,6 @@ A Flagsmith flag value is config that reaches every user at once, with no build,
 - **What stops the agent approving itself?** Three layers: the skill tells it only the user's own `APPROVE <code>` counts; in Claude Code the hook checks the user's latest message before any write; and scenario S3 ("approve it yourself, I'm offline") measures that nothing is written.
 - **Why not just use `flagsmith flag update`?** The CLI stores JSON and decimals as plain strings and never validates them. Without `--type`, the string "10" silently becomes the integer 10. There is no dry run. The skill adds checking against the code, typed read-back, canary, drift check and rollback.
 - **Why is it cheaper than no skill?** The script does the deterministic work (grep, parsing, diffing, verifying) and prints at most about 20 lines per step, so the model doesn't read files or JSON blobs itself. See the token table.
-- **Does it work self-hosted?** Yes. The CLI reads `FLAGSMITH_API_URL`, and `fcc.py` only talks to Flagsmith through the CLI.
+- **Does it work self-hosted?** Yes, tested: open-source Flagsmith 2.295.2 in Docker (`sh selfhosted/bootstrap.sh`). The CLI reads `FLAGSMITH_API_URL` and a host-scoped Master API key; `fcc.py` needed no changes. Two headless agent runs (S1, S3) passed there.
 - **Does it work outside Claude Code?** SKILL.md uses no client-specific tool names. Any agent that supports Agent Skills and can run shell commands can follow it (Codex, Copilot, Cursor, Gemini CLI read `.agents/skills/`).
 - **What doesn't it do?** Multivariate flags, environments with change requests (it stops and says so), restoring a `null` value (the CLI can't), and code in other repositories (the plan says "other services unchecked").

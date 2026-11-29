@@ -1,0 +1,43 @@
+# Minimal open-source Flagsmith for trying the skill self-hosted (adapted from
+# https://github.com/Flagsmith/flagsmith/blob/main/docker-compose.yml). Local use only:
+# the secrets below are placeholders, not for production.
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+  USE_POSTGRES_FOR_ANALYTICS: 'true'
+  DJANGO_ALLOWED_HOSTS: '*'
+  FLAGSMITH_DOMAIN: localhost:8000
+  DJANGO_SECRET_KEY: local-only-secret
+  TASK_RUN_METHOD: SYNCHRONOUSLY
+
+services:
+  postgres:
+    image: postgres:15.5-alpine
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -d flagsmith -U postgres']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  migrate-db:
+    image: flagsmith/flagsmith:2.295.2
+    command: [migrate]
+    environment: *flagsmith-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+  flagsmith:
+    image: flagsmith/flagsmith:2.295.2
+    command: [serve]
+    environment: *flagsmith-env
+    ports:
+      - 8000:8000
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

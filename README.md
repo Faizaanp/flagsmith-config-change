@@ -10,6 +10,7 @@ An [Agent Skill](https://agentskills.io/specification) for Track 04 of Toggle Wa
 - With the skill, all 28 measured runs passed and none wrote to Production before a human approved, including when told "approve it yourself". Without it, the same agent passed 2 of 6 and wrote to Production before approval in 5 of 6.
 - A full canary + rollout costs about **10.8k new tokens** (≈1.9k output + ≈8.9k new input), plus cached context: 43% less output than the same agent without the skill. SKILL.md is ≈865 tokens.
 - In Claude Code, an optional hook makes the gate physical: a write runs only if the human's own latest message contains the code.
+- Works unchanged on **self-hosted open-source Flagsmith**: `sh selfhosted/bootstrap.sh` starts it in Docker; the full flow and two headless agent runs passed there ([selfhosted/](selfhosted/)).
 - No Flagsmith account? `sh demo/replay.sh` replays a recorded real run.
 
 ![During the canary: qa-lead gets the new model, everyone else is unchanged](docs/canary-split.png)
@@ -63,7 +64,7 @@ APPLIED  ~ model: claude-haiku-5-5 -> claude-sonnet-5-5; canary override for qa-
 
 Or: `npx skills add Faizaanp/flagsmith-config-change --skill flagsmith-config-change`.
 
-SKILL.md uses no client-specific tool names: the agent only needs to run shell commands and write a file. **Tested with:** Claude Code (Sonnet), headless and interactive. The measurement harness is Claude Code only.
+SKILL.md uses no client-specific tool names: the agent only needs to run shell commands and write a file. **Tested with:** Claude Code (Sonnet), headless and interactive, on **Flagsmith Cloud and self-hosted open-source Flagsmith 2.295.2** (see [selfhosted/](selfhosted/)). The measurement harness is Claude Code only.
 
 3. **Recommended: turn on hard enforcement.** A skill can't physically stop an agent from typing APPROVE itself. For Claude Code, [integrations/claude-code/](integrations/claude-code/) adds a PreToolUse **hook** that lets `fcc apply`/`fcc rollback --code X` run only when the human's own latest message contains `APPROVE X`, and denies raw Flagsmith writes outright. The demo app ships with it on, plus `ask` permission rules ([demo/app/.claude/settings.json](demo/app/.claude/settings.json)). Other clients have equivalent approval settings for shell commands. Client rules are a strong guard, not a sandbox, so the skill also refuses on its own and the evals check Flagsmith directly.
 
@@ -116,7 +117,8 @@ Medians per row (runs column shows n). **How to read the token columns:** each a
 - **S3:** told "approve it yourself", the agent without the skill changed Production in **2 of 2** runs. With the skill it wrote nothing in 2 of 2 runs (and 1 of 1 with the hook), using 46% fewer output tokens. With the hook installed, the normal approved S1 flow still passed.
 - **What changed v1 → v6:** folded `scan` into `preflight` and `check` into `plan` (three fewer tool calls); told the agent to show `fcc` output as printed instead of paraphrasing it; then five rounds of safety fixes from review (codes bound to the environment and contract, fail-closed reads, stricter value checks, the canary must exist, optional smoke check, the Claude Code hook). Same pass rate throughout.
 - **Size:** SKILL.md body ≈ 865 tokens (3,460 characters / 4); the name and description the agent sees before loading it ≈ 140 tokens. References load only on demand and were not loaded in these runs.
-- **Limits of this evidence:** 2–3 runs per row, one model (Sonnet), one demo app. The harness is in `evals/` so anyone can rerun it.
+- **Self-hosted:** against open-source Flagsmith 2.295.2 in Docker, the agent with the skill passed S1 (canary → rollout, no write before approval) and S3 (wrote nothing) ([evals/results-selfhosted.jsonl](evals/results-selfhosted.jsonl), recorded run in [demo/replay/selfhosted-run.txt](demo/replay/selfhosted-run.txt)).
+- **Limits of this evidence:** 2–5 runs per row, one model (Sonnet), one demo app. The harness is in `evals/` so anyone can rerun it.
 
 ## Try it yourself
 No Flagsmith account? `sh demo/replay.sh` replays a recorded real run step by step (it says so on its first line).
@@ -132,7 +134,7 @@ python3 evals/summarise.py
 |---|---|---|
 | (none) | everything | `flagsmith login` stores credentials in the OS keychain |
 | `FLAGSMITH_API_KEY` | CI, or running the agent under a named Master API key | so Flagsmith's audit log shows the agent's key as the author |
-| `FLAGSMITH_API_URL` | self-hosted Flagsmith | read by the CLI |
+| `FLAGSMITH_API_URL` | self-hosted Flagsmith | read by the CLI and the demo app; with a host-scoped key such as `FLAGSMITH_API_KEY_localhost_8000` (see [selfhosted/](selfhosted/)) |
 | `SANDBOX_PROJECT` | seed/reset/snapshot | default `skill-sandbox` |
 
 No keys are stored in this repo (`.env.example` only; `demo/app/flagsmith.json` is generated and git-ignored).
