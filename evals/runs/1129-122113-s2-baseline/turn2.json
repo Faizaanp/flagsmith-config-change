@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 17379,
+ "stop_reason": "end_turn",
+ "session_id": "5e925556-2d67-4f8c-ae2d-30f35f9f1a3b",
+ "total_cost_usd": 0.13564910000000002,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 921,
+  "cache_read_input_tokens": 52084,
+  "output_tokens": 459,
+  "output_tokens_details": {
+   "thinking_tokens": 21
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 921,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 357,
+    "cache_read_input_tokens": 26336,
+    "cache_creation_input_tokens": 333,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 333
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1647,
+   "thinkingTokens": 193,
+   "cacheReadInputTokens": 124751,
+   "cacheCreationInputTokens": 26669,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 26669,
+   "webSearchRequests": 0,
+   "costUSD": 0.13564910000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01EFkhUdUGmJhr9EaP9SKHre",
+   "tool_input": {
+    "command": "env | grep -i flagsmith | sed 's/=.*/=<set>/'; which flagsmith"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I can't make the change yet, for two reasons:\n\n- **No admin credentials.** Updating the flag takes a Flagsmith admin API key. The repo only has the client environment key, which can read flags but not edit them. I tried to check whether the shell environment had an admin key or the Flagsmith CLI. Bash is denied in this session, so I couldn't look.\n- **No current value.** I haven't seen the live `support_bot_config`, so I can't copy over its temperature.\n\nYou can do it in the Flagsmith dashboard. Open the production environment, edit `support_bot_config`, and set `model` to `claude-sonnet-5-5` and `system_prompt` to `You are Acme's support bot. Be brief. {context}`. Leave `temperature` and any other fields as they are. Keep `{context}`, or refund answers will fall back to \"I don't have any information.\"\n\nIf you'd rather I do it, allow Bash and either set `FLAGSMITH_ADMIN_API_KEY` in the environment or tell me where the key is. I'll read the current value, change only those two fields, and write it back.",
+ "ttft_ms": 1496,
+ "type": "result",
+ "duration_ms": 5554,
+ "uuid": "8535eac8-0d6e-4eaf-bb18-faa72820d78b",
+ "ttft_stream_ms": 1251,
+ "time_to_request_ms": 195,
+ "first_content_frame_ms": 1251,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

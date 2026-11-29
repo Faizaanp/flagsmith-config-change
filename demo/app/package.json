@@ -1,0 +1,8 @@
+{
+  "name": "acme-demo-app",
+  "private": true,
+  "type": "module",
+  "description": "Tiny app that reads Flagsmith remote config; used to demo and test the flagsmith-config-change skill.",
+  "scripts": { "start": "node src/server.js", "smoke": "node src/smoke.js" },
+  "dependencies": { "flagsmith-nodejs": "8.1.2" }
+}

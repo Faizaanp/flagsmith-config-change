@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 28035,
+ "stop_reason": "end_turn",
+ "session_id": "6b399c6f-6b9d-4987-9b01-4fcc2886522a",
+ "total_cost_usd": 0.1037026,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 487,
+  "cache_read_input_tokens": 61626,
+  "output_tokens": 384,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 487,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 287,
+    "cache_read_input_tokens": 30909,
+    "cache_creation_input_tokens": 295,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 295
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 34,
+   "outputTokens": 2623,
+   "thinkingTokens": 297,
+   "cacheReadInputTokens": 360086,
+   "cacheCreationInputTokens": 10349,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10349,
+   "webSearchRequests": 0,
+   "costUSD": 0.1037026,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```\nAPPLIED  support_bot_config in Production: ~ model: claude-haiku-5-5 -> claude-sonnet-5-5; ... 1 more\n  Admin read-back: environment value matches (type checked)\n  eval (no identity): new value after 6s\n  canary override for beta-testers: removed\n  still masked by segment override(s): enterprise\n  Flagsmith audit log: no entries returned (audit logs may need a paid plan)\n  record   config-changes/2026-11-29-support_bot_config-68482a.md\n  undo     fcc rollback support_bot_config\n```\n\nProduction now uses `claude-sonnet-5-5` with the prompt \"You are Acme's support bot. Be brief.\" and `{context}` appended. Enterprise users are still on Opus with the old prompt. To undo the change, run `fcc rollback support_bot_config`.",
+ "ttft_ms": 1946,
+ "type": "result",
+ "duration_ms": 19250,
+ "uuid": "a9a3ed3c-ba42-42ae-b95f-deab3a973aeb",
+ "ttft_stream_ms": 1592,
+ "time_to_request_ms": 491,
+ "first_content_frame_ms": 1592,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

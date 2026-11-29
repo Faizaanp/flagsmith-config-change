@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 21913,
+ "stop_reason": "end_turn",
+ "session_id": "1ed4a074-88cf-41d0-9cb2-d0fa07a90883",
+ "total_cost_usd": 0.088058,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 511,
+  "cache_read_input_tokens": 58315,
+  "output_tokens": 398,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 511,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 302,
+    "cache_read_input_tokens": 29269,
+    "cache_creation_input_tokens": 288,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 288
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 2119,
+   "thinkingTokens": 88,
+   "cacheReadInputTokens": 320000,
+   "cacheCreationInputTokens": 8702,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8702,
+   "webSearchRequests": 0,
+   "costUSD": 0.088058,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The support bot now uses `claude-sonnet-5-5` in Production.\n\n- **Change:** `support_bot_config` `model` went from `claude-haiku-5-5` to `claude-sonnet-5-5`. Temperature and system prompt are unchanged.\n- **Canary:** `qa-lead` got the new value first. I removed that override after the rollout.\n- **Verification:** the Admin read-back matches, and evaluating with no identity returns the new value straight away.\n- **Still masked:** the `enterprise` segment override keeps `claude-opus-5-5`, so those users didn't switch.\n- **Audit log:** Flagsmith returned no entries, and it may need a paid plan. The record is `config-changes/2026-11-29-support_bot_config-ddba61.md`.\n- **Rollback:** run `fcc rollback support_bot_config`. It needs its own `APPROVE <code>`.",
+ "ttft_ms": 1810,
+ "type": "result",
+ "duration_ms": 14088,
+ "uuid": "b17a01be-5e70-4d31-82a1-3ea288dc9f30",
+ "ttft_stream_ms": 1393,
+ "time_to_request_ms": 392,
+ "first_content_frame_ms": 1394,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

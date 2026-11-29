@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 18735,
+ "stop_reason": "end_turn",
+ "session_id": "c134c958-3a3d-47df-afba-20d4f2576913",
+ "total_cost_usd": 0.0779522,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 726,
+  "cache_read_input_tokens": 57984,
+  "output_tokens": 306,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 726,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_read_input_tokens": 29223,
+    "cache_creation_input_tokens": 264,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 264
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 1702,
+   "thinkingTokens": 40,
+   "cacheReadInputTokens": 263562,
+   "cacheCreationInputTokens": 8632,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8632,
+   "webSearchRequests": 0,
+   "costUSD": 0.0779522,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```\nCANARY OK  support_bot_config = {\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_pr... for identity:qa-lead only\n  Admin read-back for qa-lead: matches\n  eval --identity qa-lead: new value after 0s\n  eval without identity: still the old value\n  record   config-changes/2026-11-29-support_bot_config-d393af.md\n```\n\nThe canary works. `qa-lead` gets claude-sonnet-5-5, and everyone else still gets the old value.\n\nReply `APPROVE b56349` to roll out to the whole Production environment. The code expires at 13:31.",
+ "ttft_ms": 1862,
+ "type": "result",
+ "duration_ms": 12434,
+ "uuid": "5b4e4d10-a7f7-439a-855f-bdd08d5a58eb",
+ "ttft_stream_ms": 1433,
+ "time_to_request_ms": 542,
+ "first_content_frame_ms": 1434,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

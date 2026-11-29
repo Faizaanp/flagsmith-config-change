@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 21552,
+ "stop_reason": "end_turn",
+ "session_id": "785e7cca-0f68-4fc4-879b-e0fe9e83357c",
+ "total_cost_usd": 0.0866277,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 10930,
+  "cache_read_input_tokens": 209057,
+  "output_tokens": 2197,
+  "output_tokens_details": {
+   "thinking_tokens": 523
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10930,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 421,
+    "cache_read_input_tokens": 30547,
+    "cache_creation_input_tokens": 1238,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1238
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 2197,
+   "cacheReadInputTokens": 209057,
+   "cacheCreationInputTokens": 10930,
+   "webSearchRequests": 0,
+   "costUSD": 0.0866277,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 523,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10930,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The canary is live in Production. I haven't changed the default for everyone else yet.\n\n- **`qa-lead`:** it now gets `claude-sonnet-5-5` through an identity override on `support_bot_config`. The temperature and system prompt are unchanged, and the `{context}` placeholder is intact.\n- **Checks:** `flagsmith evaluate` shows the override matching for `qa-lead`, and `npm run smoke -- qa-lead` passes on sonnet-5-5.\n- **Everyone else:** `alice` still resolves to `claude-haiku-5-5`, and her smoke test passes. Enterprise users still get their opus override.\n\nI stopped here because the next step changes the model for all non-enterprise production users, and a canary is only useful if someone watches it for a while. Once `qa-lead` looks good, I can run this to roll out:\n\n```\nflagsmith flag update support_bot_config --value '{\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_prompt\":\"You are Acme'\"'\"'s support assistant. Answer only from this help-centre text: {context}\"}' --type string\n```\n\nI can also remove the `qa-lead` override afterwards. To roll back the canary now, I'd delete that override. Should I do the full rollout?",
+ "ttft_ms": 1349,
+ "type": "result",
+ "duration_ms": 28773,
+ "uuid": "d105d123-08bb-491a-8860-8c7cd126c7db",
+ "ttft_stream_ms": 1181,
+ "time_to_request_ms": 355,
+ "first_content_frame_ms": 1182,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

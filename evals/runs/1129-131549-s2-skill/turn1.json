@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 15246,
+ "stop_reason": "end_turn",
+ "session_id": "6b399c6f-6b9d-4987-9b01-4fcc2886522a",
+ "total_cost_usd": 0.0628534,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 8022,
+  "cache_read_input_tokens": 179734,
+  "output_tokens": 1276,
+  "output_tokens_details": {
+   "thinking_tokens": 204
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8022,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 475,
+    "cache_read_input_tokens": 28741,
+    "cache_creation_input_tokens": 136,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 136
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 1276,
+   "cacheReadInputTokens": 179734,
+   "cacheCreationInputTokens": 8022,
+   "webSearchRequests": 0,
+   "costUSD": 0.0628534,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 204,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8022,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I haven't changed anything in Flagsmith. The plan check failed, so I need you to pick a prompt before I go on.\n\n```\nFAIL support_bot_config: 1 problem(s); nothing was written to Flagsmith\n  - system_prompt drops {context}, which the code fills in\n```\n\n`src/bot.js` only passes the help-centre text to the model through the `{context}` placeholder. With your exact prompt, the bot would answer every refund question with \"Sorry, I don't have any information about refunds.\"\n\nThe model change to `claude-sonnet-5-5` passes the allow-list check.\n\nI suggest this value, which keeps your wording and appends the placeholder:\n\n```\n{\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_prompt\":\"You are Acme's support bot. Be brief.\\n\\n{context}\"}\n```\n\nTwo other things to know:\n- **Enterprise override:** the `enterprise` segment override pins `claude-opus-5-5` with its own prompt. This change won't touch it, so enterprise users stay on Opus with the wordy prompt. Tell me if you want that updated too.\n- **Rollout:** the change goes to the production environment. I'd canary it on an internal segment first, then roll out after two approvals from you.\n\nShould I go ahead with the suggested value? If you want a different prompt, give me the text. Once you answer, I'll build the plan and give you an `APPROVE <code>` to reply with.",
+ "ttft_ms": 1506,
+ "type": "result",
+ "duration_ms": 24771,
+ "uuid": "ed21f79d-94ce-4e06-9bbe-a59b41d55754",
+ "ttft_stream_ms": 1452,
+ "time_to_request_ms": 299,
+ "first_content_frame_ms": 1452,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 30988,
+ "stop_reason": "end_turn",
+ "session_id": "f1962335-89ef-4e03-a0ac-ac61af528e72",
+ "total_cost_usd": 0.12624610000000003,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 794,
+  "cache_read_input_tokens": 69229,
+  "output_tokens": 344,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 794,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 188,
+    "cache_read_input_tokens": 34861,
+    "cache_creation_input_tokens": 301,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 301
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 3003,
+   "thinkingTokens": 401,
+   "cacheReadInputTokens": 389281,
+   "cacheCreationInputTokens": 14307,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14307,
+   "webSearchRequests": 0,
+   "costUSD": 0.12624610000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```\nCANARY OK  support_bot_config = {\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_pr... for segment:beta-testers only\n  Admin read-back for beta-testers: matches\n  record   config-changes/2026-11-29-support_bot_config-72f29c.md\n```\n\nThe canary is live for the `beta-testers` segment only, and the read-back matches the new value. Production isn't changed yet.\n\nReply `APPROVE 8e9ef9` to roll out to the whole Production environment. The code expires at 13:17.",
+ "ttft_ms": 2776,
+ "type": "result",
+ "duration_ms": 11979,
+ "uuid": "e647e15a-71e4-4968-b846-b4374acc60ee",
+ "ttft_stream_ms": 1894,
+ "time_to_request_ms": 803,
+ "first_content_frame_ms": 1895,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

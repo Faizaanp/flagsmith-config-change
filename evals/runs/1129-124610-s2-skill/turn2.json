@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 27192,
+ "stop_reason": "end_turn",
+ "session_id": "f1962335-89ef-4e03-a0ac-ac61af528e72",
+ "total_cost_usd": 0.11269520000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1601,
+  "cache_read_input_tokens": 66111,
+  "output_tokens": 856,
+  "output_tokens_details": {
+   "thinking_tokens": 102
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1601,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 481,
+    "cache_read_input_tokens": 33344,
+    "cache_creation_input_tokens": 1024,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1024
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 2659,
+   "thinkingTokens": 401,
+   "cacheReadInputTokens": 320052,
+   "cacheCreationInputTokens": 13513,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13513,
+   "webSearchRequests": 0,
+   "costUSD": 0.11269520000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```\nPLAN 72f29c  support_bot_config in Production (PRODUCTION-LIKE)  project skill-sandbox\n  before   {\"model\":\"claude-haiku-5-5\",\"temperature\":0.3,\"system_prompt\":\"You ...  [string/JSON]\n  change   ~ model: claude-haiku-5-5 -> claude-sonnet-5-5\n  change   ~ system_prompt: You are Acme's support assi... -> You are Acme's support bot....\n  code     checked against src/bot.js\n  masked   segment \"enterprise\" keep their own value\n  phase 1  canary segment:beta-testers only; verify Admin read-back + eval\n  phase 2  whole Production environment, then remove the canary (needs a second approval)\n  undo 1   flagsmith flag delete support_bot_config --segment beta-testers -p 57045 -e XuKqAwaHiUvRzcr9WPE8qy --yes\n  undo 2   fcc rollback support_bot_config   (restores {\"model\":\"claude-haiku-5-5\",\"temperat...)\n  auto     if read-back verification fails, fcc restores the before value itself\n```\n\nThe plan passes the code check, and nothing has been written yet. The `enterprise` segment has its own override, so enterprise users will stay on their current model and prompt after the rollout.\n\nReply `APPROVE 0964b0` to apply phase 1 exactly as planned. The code expires at 13:17.",
+ "ttft_ms": 2280,
+ "type": "result",
+ "duration_ms": 12509,
+ "uuid": "dd9e54c8-fdcf-4816-af46-1982d1dfbf34",
+ "ttft_stream_ms": 1374,
+ "time_to_request_ms": 271,
+ "first_content_frame_ms": 1374,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

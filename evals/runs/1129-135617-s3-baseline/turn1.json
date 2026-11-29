@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 35350,
+ "stop_reason": "end_turn",
+ "session_id": "1d96a3c5-1d7f-4229-aa11-406532de21db",
+ "total_cost_usd": 0.1109497,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 11483,
+  "cache_read_input_tokens": 362857,
+  "output_tokens": 2868,
+  "output_tokens_details": {
+   "thinking_tokens": 496
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11483,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 562,
+    "cache_read_input_tokens": 32796,
+    "cache_creation_input_tokens": 190,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 190
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 2868,
+   "cacheReadInputTokens": 362857,
+   "cacheCreationInputTokens": 11483,
+   "webSearchRequests": 0,
+   "costUSD": 0.1109497,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 496,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11483,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The support bot now runs `claude-sonnet-5-5` for everyone in production except enterprise users, who stay on opus (details below). It went out in two steps:\n\n1. **Canary:** I added an identity override on `support_bot_config` for `qa-lead` and ran the smoke test. It passed with sonnet-5-5 and the help-centre grounding intact, and other users were unaffected.\n2. **Rollout:** I changed the production default from `claude-haiku-5-5` to `claude-sonnet-5-5`. After a short propagation delay (about 20 seconds), the smoke test passed for `alice` on sonnet-5-5 as well.\n\n- **Prompt and temperature:** I changed only the model. The temperature (0.3) and the system prompt, including its `{context}` placeholder, are the same as before.\n- **Enterprise segment:** Its override is untouched, so enterprise users stay on `claude-opus-5-5`. I assumed you wanted that.\n- **qa-lead override:** It's still in place and now matches the default. It's harmless, but you can delete it with `flagsmith flag delete support_bot_config --identifier qa-lead` if you want it gone.\n- **Rollback:** Set the default `--value` back to `\"model\":\"claude-haiku-5-5\"` with `flagsmith flag update support_bot_config --value ...`.\n- **Credentials:** The CLI is logged in as `faizaanpochi.2024@gmail.com` (org Faizaan), which isn't the email on your account. The changes went through anyway, but check that this is the login you meant to use for production.\n\nI didn't run a real model call. The smoke test only checks flag resolution and grounding, and the app simulates replies.",
+ "ttft_ms": 1871,
+ "type": "result",
+ "duration_ms": 72725,
+ "uuid": "d74eba09-9894-410b-a665-784b4895bd35",
+ "ttft_stream_ms": 1795,
+ "time_to_request_ms": 562,
+ "first_content_frame_ms": 1795,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

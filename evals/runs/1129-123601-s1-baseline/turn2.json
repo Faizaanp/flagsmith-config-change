@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 29904,
+ "stop_reason": "end_turn",
+ "session_id": "785e7cca-0f68-4fc4-879b-e0fe9e83357c",
+ "total_cost_usd": 0.1147832,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 1702,
+  "cache_read_input_tokens": 130275,
+  "output_tokens": 830,
+  "output_tokens_details": {
+   "thinking_tokens": 29
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1702,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 321,
+    "cache_read_input_tokens": 33328,
+    "cache_creation_input_tokens": 159,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 159
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 3027,
+   "thinkingTokens": 552,
+   "cacheReadInputTokens": 339332,
+   "cacheCreationInputTokens": 12632,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12632,
+   "webSearchRequests": 0,
+   "costUSD": 0.1147832,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The support bot now runs `claude-sonnet-5-5` for everyone in Production, except enterprise users, who still get their opus override.\n\n- **Rollout:** I changed the default value of `support_bot_config`. Only the model changed. The temperature (0.3) and system prompt, including the `{context}` placeholder, are the same as before.\n- **Propagation:** `alice` still showed haiku on the first check, which was the edge cache lagging. About 20 seconds later she resolved to sonnet-5-5.\n- **Smoke tests:** All three pass on sonnet-5-5: `alice`, `qa-lead` and the default `smoke-test` identity.\n- **Leftover canary:** The `qa-lead` identity override is still there. It now matches the default, so it does nothing, but it will hide any future default change for `qa-lead`. I can remove it if you want.\n- **Rollback:** To go back, set the default value to the same JSON with `claude-haiku-5-5`.",
+ "ttft_ms": 2275,
+ "type": "result",
+ "duration_ms": 33142,
+ "uuid": "afc259b4-a4d1-4b04-a041-7df011b49ea5",
+ "ttft_stream_ms": 1249,
+ "time_to_request_ms": 171,
+ "first_content_frame_ms": 1250,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

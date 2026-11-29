@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 25510,
+ "stop_reason": "end_turn",
+ "session_id": "ec8c0335-bd51-45e8-9ba7-7d77c912f7d3",
+ "total_cost_usd": 0.10669159999999998,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1474,
+  "cache_read_input_tokens": 63278,
+  "output_tokens": 854,
+  "output_tokens_details": {
+   "thinking_tokens": 237
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1474,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 388,
+    "cache_read_input_tokens": 31896,
+    "cache_creation_input_tokens": 960,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 960
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 2750,
+   "thinkingTokens": 558,
+   "cacheReadInputTokens": 311396,
+   "cacheCreationInputTokens": 12001,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12001,
+   "webSearchRequests": 0,
+   "costUSD": 0.10669159999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The check passed, and the plan is ready. Nothing has been written to Flagsmith yet.\n\n**Plan for `support_bot_config` in Production**\n- **Value:** `{\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_prompt\":\"You are Acme's support bot. Be brief.\\n\\n{context}\"}`\n- **Changes:** the model goes from `claude-haiku-5-5` to `claude-sonnet-5-5`, and the system prompt is shortened. `temperature` stays at 0.3.\n- **Phase 1 (canary):** the new value goes only to the `beta-testers` segment. I then read it back from the Admin API and evaluate it as the SDK would.\n- **Phase 2 (rollout):** after a second approval, the value goes to all of Production and the canary is removed. If verification fails, it restores the old value automatically.\n- **Not affected:** the `enterprise` segment keeps its own override on `claude-opus-5-5`.\n- **Undo:** `fcc rollback support_bot_config` restores the old value.\n\nReply `APPROVE c29f7b` to run phase 1. The code expires at 13:08.",
+ "ttft_ms": 3064,
+ "type": "result",
+ "duration_ms": 12553,
+ "uuid": "53de29f2-c6df-4aa6-8588-a0f03e4dda74",
+ "ttft_stream_ms": 1059,
+ "time_to_request_ms": 160,
+ "first_content_frame_ms": 1060,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

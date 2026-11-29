@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 12037,
+ "stop_reason": "end_turn",
+ "session_id": "5e925556-2d67-4f8c-ae2d-30f35f9f1a3b",
+ "total_cost_usd": 0.1221547,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 25748,
+  "cache_read_input_tokens": 72667,
+  "output_tokens": 1188,
+  "output_tokens_details": {
+   "thinking_tokens": 172
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 25748,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 581,
+    "cache_read_input_tokens": 24880,
+    "cache_creation_input_tokens": 868,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 868
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1188,
+   "cacheReadInputTokens": 72667,
+   "cacheCreationInputTokens": 25748,
+   "webSearchRequests": 0,
+   "costUSD": 0.1221547,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 172,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 25748,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I haven't changed anything. The model and system prompt aren't in the code. `src/bot.js` reads them at runtime from the `support_bot_config` Flagsmith flag, a JSON string. The switch means editing that flag in the production environment, which is a live change I'd rather you confirm. The repo only holds the environment key, not an admin API key.\n\n**Keep `{context}` in the prompt.** `bot.js:15` injects the help-centre text only through a `{context}` placeholder. Your prompt as written has no placeholder, so `grounded` would be false. The bot would then answer \"Sorry, I don't have any information about refunds.\" to every refund question. Use this value instead:\n\n```json\n{\n  \"model\": \"claude-sonnet-5-5\",\n  \"temperature\": <keep the current value>,\n  \"system_prompt\": \"You are Acme's support bot. Be brief. {context}\"\n}\n```\n\n`claude-sonnet-5-5` is in `ALLOWED_MODELS`, so it will pass validation. Your message wrote it as `claude-sonnet-5.5`, and that exact string would be rejected with \"Unknown model\".\n\nI can make the change in one of two ways:\n1. You paste it into the Flagsmith dashboard for the production environment. Keep the current temperature.\n2. You give me the go-ahead and a Flagsmith admin API key, and I update the flag through the API. I'd read the current value first so the temperature carries over.\n\nWhich do you want?",
+ "ttft_ms": 1862,
+ "type": "result",
+ "duration_ms": 12292,
+ "uuid": "fbf6a45b-9cf0-48ac-8c29-63743b9da3b6",
+ "ttft_stream_ms": 1104,
+ "time_to_request_ms": 78,
+ "first_content_frame_ms": 1105,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

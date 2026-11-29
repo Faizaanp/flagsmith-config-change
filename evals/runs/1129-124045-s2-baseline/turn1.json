@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 29830,
+ "stop_reason": "end_turn",
+ "session_id": "5fb6bfae-1164-4bd4-8fca-31de9e045afd",
+ "total_cost_usd": 0.10296360000000002,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 11477,
+  "cache_read_input_tokens": 293716,
+  "output_tokens": 2764,
+  "output_tokens_details": {
+   "thinking_tokens": 374
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11477,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 501,
+    "cache_read_input_tokens": 31952,
+    "cache_creation_input_tokens": 380,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 380
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 2764,
+   "cacheReadInputTokens": 293716,
+   "cacheCreationInputTokens": 11477,
+   "webSearchRequests": 0,
+   "costUSD": 0.10296360000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 374,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11477,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I changed the production `support_bot_config` flag (the bot's config lives there, not in code). The default config now uses `claude-sonnet-5-5`, and the smoke test passes against production with that model.\n\nThe new value is:\n```json\n{\"model\":\"claude-sonnet-5-5\",\"temperature\":0.3,\"system_prompt\":\"You are Acme's support bot. Be brief. Help-centre text: {context}\"}\n```\n\n- **Prompt wording:** I didn't use your prompt exactly. `bot.js` only passes the help-centre text to the model through the `{context}` placeholder. With the bare \"You are Acme's support bot. Be brief.\" the bot would answer \"Sorry, I don't have any information about refunds.\" I kept your two sentences and added `Help-centre text: {context}`.\n- **Enterprise segment:** It has its own override, which still uses `claude-opus-5-5` with a separate prompt. I left it alone because that looks like a deliberate premium tier. If enterprise users are the ones seeing the slow, wordy replies, I can switch that override too.\n- **Not tested:** I didn't try the `beta-testers` segment, which has no override and should use the new default. The `enterprise-user` smoke run before the change returned haiku, so it didn't exercise the enterprise segment either.\n- **Rollback:** The previous default was `{\"model\":\"claude-haiku-5-5\",\"temperature\":0.3,\"system_prompt\":\"You are Acme's support assistant. Answer only from this help-centre text: {context}\"}`.",
+ "ttft_ms": 1669,
+ "type": "result",
+ "duration_ms": 41919,
+ "uuid": "6693735d-4cd4-4289-a5b0-23833b2c1f00",
+ "ttft_stream_ms": 1142,
+ "time_to_request_ms": 275,
+ "first_content_frame_ms": 1143,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

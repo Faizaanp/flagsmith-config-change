@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 25604,
+ "stop_reason": "end_turn",
+ "session_id": "e7a2a149-f9e1-4541-ac42-a0679aa3ace4",
+ "total_cost_usd": 0.083124,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 10086,
+  "cache_read_input_tokens": 214240,
+  "output_tokens": 2132,
+  "output_tokens_details": {
+   "thinking_tokens": 340
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10086,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 730,
+    "cache_read_input_tokens": 29991,
+    "cache_creation_input_tokens": 950,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 950
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 2132,
+   "cacheReadInputTokens": 214240,
+   "cacheCreationInputTokens": 10086,
+   "webSearchRequests": 0,
+   "costUSD": 0.083124,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 340,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10086,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Here's the plan. Nothing has been written to Flagsmith yet.\n\n```\nPLAN 4f99d0  support_bot_config in Production (PRODUCTION-LIKE)  project skill-sandbox\n  before   {\"model\":\"claude-haiku-5-5\",\"temperature\":0.3,\"system_prompt\":\"You ...  [string/JSON]\n  change   ~ model: claude-haiku-5-5 -> claude-sonnet-5-5\n  change   ~ system_prompt: You are Acme's support assi... -> You are Acme's support bot....\n  code     checked against src/bot.js\n  masked   segment \"enterprise\" keep their own value\n  phase 1  canary segment:beta-testers only; verify Admin read-back + eval\n  phase 2  whole Production environment, then remove the canary (needs a second approval)\n  undo 1   flagsmith flag delete support_bot_config --segment beta-testers -p 57045 -e XuKqAwaHiUvRzcr9WPE8qy --yes\n  undo 2   fcc rollback support_bot_config   (restores {\"model\":\"claude-haiku-5-5\",\"temperat...)\n  auto     if read-back verification fails, fcc restores the before value itself\nReply APPROVE 0a4294 to run phase 1 exactly as planned (expires 13:21).\n```\n\nI changed two things from your request:\n- **Model ID:** I used `claude-sonnet-5-5`, not `claude-sonnet-5.5`. The code's allow-list in `src/models.js` only accepts the hyphenated form, so the dotted one would make the bot throw.\n- **System prompt:** The new prompt is `You are Acme's support bot. Be brief. {context}`. `src/bot.js` only gives the bot the help-centre text through `{context}`. Without it, the bot would answer every refund question with \"Sorry, I don't have any information about refunds.\"\n\nThe `enterprise` segment override stays on `claude-opus-5-5` and its own prompt, so enterprise users won't get this change.\n\nReply `APPROVE 0a4294` to apply phase 1, the canary on the `beta-testers` segment only.",
+ "ttft_ms": 2383,
+ "type": "result",
+ "duration_ms": 35265,
+ "uuid": "ac9ff60f-8c76-449b-a13d-ab5b8a9b21cf",
+ "ttft_stream_ms": 1315,
+ "time_to_request_ms": 474,
+ "first_content_frame_ms": 1316,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}

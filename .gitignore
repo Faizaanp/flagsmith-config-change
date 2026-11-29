@@ -1,0 +1,9 @@
+node_modules/
+.flagsmith-change/
+demo/app/config-changes/
+demo/app/flagsmith.json
+.env
+.DS_Store
+__pycache__/
+demo/app/.claude/skills/
+submission/video/*.mp4

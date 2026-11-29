@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (scan + check, offline)
+        run: python -m unittest discover -s tests -v
+      - name: Agent Skills spec validation
+        run: |
+          pip install "skills-ref @ git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+          for d in skills/*/; do skills-ref validate "$d"; done
+      - name: Shell syntax
+        run: for f in scripts/*.sh; do sh -n "$f"; done

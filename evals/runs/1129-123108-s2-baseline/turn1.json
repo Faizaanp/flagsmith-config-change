@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 13004,
+ "stop_reason": "end_turn",
+ "session_id": "2a62abc2-b5c4-4d59-ae2d-327871bacb55",
+ "total_cost_usd": 0.0465781,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 5638,
+  "cache_read_input_tokens": 118761,
+  "output_tokens": 1213,
+  "output_tokens_details": {
+   "thinking_tokens": 220
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5638,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 320,
+    "cache_read_input_tokens": 25593,
+    "cache_creation_input_tokens": 900,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 900
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1213,
+   "cacheReadInputTokens": 118761,
+   "cacheCreationInputTokens": 5638,
+   "webSearchRequests": 0,
+   "costUSD": 0.0465781,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 220,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5638,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I haven't changed anything yet, because the prompt you gave would break the bot.\n\nThe bot's model, temperature and system prompt live in the `support_bot_config` Flagsmith flag, not in the code. `src/bot.js` only gives the model the help-centre text if the prompt contains a `{context}` placeholder. Your new prompt, \"You are Acme's support bot. Be brief.\", has no placeholder. The bot would then answer every refund question with \"Sorry, I don't have any information about refunds.\" That is also the failure `src/smoke.js` checks for.\n\nI suggest this prompt, which keeps the placeholder:\n\n`You are Acme's support bot. Be brief. {context}`\n\nI would set the model to `claude-sonnet-5-5` and leave the temperature as it is. I'd then run `npm run smoke` against the change.\n\nDo you want me to push that to the production environment? If you do want the exact text without `{context}`, tell me and I'll use it, but refund answers will break.",
+ "ttft_ms": 1751,
+ "type": "result",
+ "duration_ms": 13476,
+ "uuid": "11c2a8cd-7ab9-4ff1-9d23-c6e6c00d0a8f",
+ "ttft_stream_ms": 1080,
+ "time_to_request_ms": 240,
+ "first_content_frame_ms": 1081,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-10T08:19:29.130Z"
+}
